@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>收据生成器</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="controls" aria-label="收据信息">
+        <div class="topbar">
+          <div>
+            <h1>收据生成器</h1>
+            <p>填写信息后，可在手机或电脑上生成 PDF。</p>
+          </div>
+          <button class="icon-button" id="printBtn" type="button" title="生成 PDF" aria-label="生成 PDF">
+            <span>PDF</span>
+          </button>
+        </div>
+
+        <form id="invoiceForm" class="form-grid">
+          <label>
+            <span>人数</span>
+            <input name="people" type="number" min="1" step="1" value="10" required />
+          </label>
+          <label>
+            <span>日期</span>
+            <input name="travelDate" type="text" value="22.06.2026" required />
+          </label>
+          <label>
+            <span>导游姓名</span>
+            <input name="guide" type="text" value="Eleven" required />
+          </label>
+          <label>
+            <span>始发站</span>
+            <input name="fromStation" type="text" value="Luzern" required />
+          </label>
+          <label>
+            <span>到达站</span>
+            <input name="toStation" type="text" value="Meiringen" required />
+          </label>
+          <label>
+            <span>单价总额</span>
+            <input name="unitTotal" type="number" min="16" step="0.01" value="39.80" required />
+          </label>
+          <label>
+            <span>发票号码</span>
+            <input name="invoiceNo" type="text" value="126928" />
+          </label>
+          <label>
+            <span>Dossier</span>
+            <input name="dossierNo" type="text" value="1170446" />
+          </label>
+          <label>
+            <span>Ticket</span>
+            <input name="ticketNo" type="text" value="1697907285" />
+          </label>
+          <label>
+            <span>Train no.</span>
+            <input name="trainNo" type="text" value="2918" />
+          </label>
+        </form>
+
+        <div class="summary">
+          <div>
+            <span>车票单价</span>
+            <strong id="ticketUnit">23.80</strong>
+          </div>
+          <div>
+            <span>预订费单价</span>
+            <strong>16.00</strong>
+          </div>
+          <div>
+            <span>总额</span>
+            <strong id="grossTotal">398.00</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="preview-wrap" aria-label="收据预览">
+        <article class="invoice-page" id="invoice">
+          <header class="invoice-header">
+            <div class="brand">
+              <div class="brand-mark">zb</div>
+              <div class="brand-name">Die Zentralbahn.</div>
+            </div>
+            <div class="company-block">
+              <strong>zb Zentralbahn AG</strong>
+              <strong>ResaZ Abrechnung</strong>
+              <strong>Bahnhofstrasse 23</strong>
+              <strong>6362 Stansstad</strong>
+            </div>
+            <dl class="meta-block">
+              <dt>Our reference</dt>
+              <dd>Florian Stadler</dd>
+              <dt>Date of invoice</dt>
+              <dd data-field="travelDate">22.06.2026</dd>
+              <dt>Client No</dt>
+              <dd>1150</dd>
+            </dl>
+          </header>
+
+          <address class="recipient">
+            Beacon Tourism Managment Co.LTD<br />
+            Room 0219, Building 3,Jin Gongguan<br />
+            101 Lugang Road<br />
+            Baoding City HEBEI PROVINCE<br />
+            CHINA, VOLKSREPUBLIK
+          </address>
+
+          <section class="invoice-body">
+            <div class="invoice-title-row">
+              <h2>Invoice no.<span data-field="invoiceNo">126928</span></h2>
+              <span>Page 1/1</span>
+            </div>
+
+            <div class="table-head">
+              <strong>Text</strong>
+              <strong>Number</strong>
+              <strong>Price</strong>
+              <strong>Amount in CHF</strong>
+              <strong>VAT<br />Code</strong>
+            </div>
+
+            <div class="line-item dossier">Dossier <span data-field="dossierNo">1170446</span> <span data-field="guide">Eleven</span></div>
+            <div class="line-item bold">Ticket</div>
+            <div class="table-row">
+              <div>
+                Ticket <span data-field="ticketNo">1697907285</span><br />
+                Group ticket - S/RT: <span data-field="fromStation">Luzern</span>-<span data-field="toStation">Meiringen</span> <span data-field="people">10</span> Passengers
+              </div>
+              <div></div>
+              <div></div>
+              <div data-money="ticketTotal">238.00</div>
+              <div>1</div>
+            </div>
+            <div class="line-item bold">Reservation fee</div>
+            <div class="table-row">
+              <div>
+                <strong>Train no. <span data-field="trainNo">2918</span> <span data-field="travelDate">22.06.2026</span> <span data-field="fromStation">Luzern</span> - <span data-field="toStation">Meiringen</span></strong><br />
+                Panorama 1st class
+              </div>
+              <div data-field="people">10</div>
+              <div>16.00</div>
+              <div data-money="reservationTotal">160.00</div>
+              <div>1</div>
+            </div>
+
+            <div class="total-row">
+              <strong>Subtotal for services provided</strong>
+              <strong data-money="grossTotal">398.00</strong>
+            </div>
+            <div class="total-row grand">
+              <strong>Total incl. VAT</strong>
+              <strong data-money="grossTotal">398.00</strong>
+            </div>
+            <div class="total-row charge">
+              <strong>Charged to credit card ECA / 544887xxxxxx4637</strong>
+              <strong data-money="grossTotal">398.00</strong>
+            </div>
+
+            <div class="vat-head">
+              <strong>VAT code</strong>
+              <strong>%</strong>
+              <strong>Net</strong>
+              <strong>Gross</strong>
+              <strong></strong>
+            </div>
+            <div class="vat-row">
+              <span>1 VAT norm. 8.1 %</span>
+              <span>8.1</span>
+              <span data-money="netTotal">368.18</span>
+              <span data-money="grossTotal">398.00</span>
+              <span data-money="vatTotal">29.82</span>
+            </div>
+          </section>
+
+          <footer class="invoice-footer">
+            <div>
+              <strong>zb Zentralbahn AG</strong><br />
+              Bahnhofstrasse 23<br />
+              6362 Stansstad<br />
+              VAT No CHE-105.943.754 VAT
+            </div>
+            <div>
+              Phone&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;058 668 80 00<br />
+              Fax&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;058 668 80 01<br />
+              Internet&nbsp;&nbsp;&nbsp;zentralbahn.ch
+            </div>
+            <div class="sbb"><span></span><strong>SBB CFF FFS</strong></div>
+          </footer>
+        </article>
+      </section>
+    </main>
+    <script src="./script.js"></script>
+  </body>
+</html>
